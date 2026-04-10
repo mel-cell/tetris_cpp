@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Tetris Mentor
+Comment=Game Tetris buatan sendiri pakai C++ dan Raylib
+Exec=/home/mellow/code/LANG-PROJECT/CPP-C/block_puzzle_game/tetris
+Path=/home/mellow/code/LANG-PROJECT/CPP-C/block_puzzle_game
+Icon=input-gaming
+Terminal=false
+Categories=Game;

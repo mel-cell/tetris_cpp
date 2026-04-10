@@ -1,0 +1,9 @@
+-I./lib/raylib/include
+-L./lib/raylib/lib
+-lraylib
+-lGL
+-lm
+-lpthread
+-ldl
+-lrt
+-lX11

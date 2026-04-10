@@ -1,0 +1,4 @@
+tetris
+lib/raylib/
+.cache
+*.o
