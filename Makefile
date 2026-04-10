@@ -17,7 +17,7 @@ LDFLAGS = -L$(LIB_DIR)/lib \
 TARGET = tetris
 
 # Source Files
-SRC = $(SRC_DIR)/main.cpp
+SRC = $(SRC_DIR)/main.cpp $(SRC_DIR)/grid.cpp
 
 # Default rule
 all: $(TARGET)

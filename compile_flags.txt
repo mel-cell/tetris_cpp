@@ -1,3 +1,5 @@
+-x
+c++
 -I./lib/raylib/include
 -L./lib/raylib/lib
 -lraylib
