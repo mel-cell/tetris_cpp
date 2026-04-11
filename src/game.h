@@ -12,9 +12,12 @@ public:
   Grid grid;
   void Draw();
   void HandleInput();
+  void MoveBlockDown();
 
 private:
   bool IsBlockOutside();
+  void LockBlock();
+  bool BlockFits();
   std::vector<Block> blocks;
   Block currentBlock;
   Block nextBlock;

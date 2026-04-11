@@ -34,24 +34,25 @@ void Game::Draw() {
 void Game::HandleInput() {
   if (IsKeyPressed(KEY_LEFT)) {
     currentBlock.Move(0, -1);
-    if (IsBlockOutside()) {
+    if (IsBlockOutside() || BlockFits() == false) {
       currentBlock.Move(0, 1);
     }
   }
   if (IsKeyPressed(KEY_RIGHT)) {
     currentBlock.Move(0, 1);
-    if (IsBlockOutside()) {
+    if (IsBlockOutside() || BlockFits() == false) {
       currentBlock.Move(0, -1);
     }
   }
   if (IsKeyPressed(KEY_UP)) {
     currentBlock.Rotate();
-    if (IsBlockOutside()) {
+    if (IsBlockOutside() || BlockFits() == false) {
       // Coba "Wall Kick": geser ke kiri atau kanan kalau mentok
       currentBlock.Move(0, 1); // Coba geser kanan
-      if (IsBlockOutside()) {
-        currentBlock.Move(0, -2); // Gagal? Coba geser kiri (dua langkah dari tadi)
-        if (IsBlockOutside()) {
+      if (IsBlockOutside() || BlockFits() == false) {
+        currentBlock.Move(0,
+                          -2); // Gagal? Coba geser kiri (dua langkah dari tadi)
+        if (IsBlockOutside() || BlockFits() == false) {
           currentBlock.Move(0, 1); // Masih gagal? Balikin ke tengah
           // Dan batalin rotasi (muter balik 3x)
           currentBlock.Rotate();
@@ -63,7 +64,7 @@ void Game::HandleInput() {
   }
   if (IsKeyPressed(KEY_DOWN)) {
     currentBlock.Move(1, 0);
-    if (IsBlockOutside()) {
+    if (IsBlockOutside() || BlockFits() == false) {
       currentBlock.Move(-1, 0);
     }
   }
@@ -78,3 +79,31 @@ bool Game::IsBlockOutside() {
   }
   return false;
 }
+
+void Game::MoveBlockDown() {
+  currentBlock.Move(1, 0);
+  if (IsBlockOutside() || BlockFits() == false) {
+    currentBlock.Move(-1, 0);
+    LockBlock();
+  }
+}
+
+void Game::LockBlock(){
+    std::vector<Position> tiles = currentBlock.GetCellPositions();
+    for (Position item : tiles) {
+        grid.grid[item.row][item.column] = currentBlock.id;
+    }
+    currentBlock = nextBlock;
+    nextBlock = GetRandomBlock();
+}
+
+bool Game::BlockFits(){
+    std::vector<Position> tiles = currentBlock.GetCellPositions();
+    for (Position item : tiles) {
+        if (grid.IsCellEmpty(item.row, item.column) == false) {
+            return false;
+        }
+    }
+    return true;
+}
+

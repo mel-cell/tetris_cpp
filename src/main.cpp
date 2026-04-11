@@ -1,6 +1,16 @@
 #include "game.h"
 #include "raylib.h"
 
+double lastUpdateTime = 0;
+bool EventTriggered(double interval){
+    double currentTime = GetTime();
+    if (currentTime - lastUpdateTime >= interval) {
+        lastUpdateTime = currentTime;
+        return true;
+    }
+    return false;
+}
+
 int main() {
 
   const int screenWidth = 300;
@@ -14,6 +24,9 @@ int main() {
 
   while (WindowShouldClose() == false) {
     game.HandleInput();
+    if (EventTriggered(0.6)) {
+        game.MoveBlockDown();
+    }
 
     BeginDrawing();
     ClearBackground(darkblue);
