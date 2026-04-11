@@ -8,6 +8,7 @@ class Grid {
         void initialize();
         void print();
         void draw();
+        bool IsBlockOutside(int row, int column);
         int grid[20][10];
 
     private:

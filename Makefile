@@ -18,7 +18,8 @@ TARGET = tetris
 
 # Source Files
 SRC = $(SRC_DIR)/main.cpp $(SRC_DIR)/grid.cpp $(SRC_DIR)/colors.cpp \
-      $(SRC_DIR)/position.cpp $(SRC_DIR)/block.cpp $(SRC_DIR)/blocks.cpp
+      $(SRC_DIR)/position.cpp $(SRC_DIR)/block.cpp $(SRC_DIR)/blocks.cpp \
+      $(SRC_DIR)/game.cpp
 
 # Default rule
 all: $(TARGET)

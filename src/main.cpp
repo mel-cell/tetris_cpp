@@ -1,35 +1,23 @@
-#include "blocks.h"
-#include "grid.h"
+#include "game.h"
 #include "raylib.h"
 
 int main() {
 
-  Color darkblue = {44, 44, 127, 255};
-
-  Grid grid = Grid();
-  grid.print();
-
-  LBlock block = LBlock();
-
   const int screenWidth = 300;
   const int screenHeight = 600;
+  Color darkblue = {44, 44, 127, 255};
+
+  Game game = Game();
 
   InitWindow(screenWidth, screenHeight, "Tetris Mentor - Ready to Code!");
   SetTargetFPS(60);
 
   while (WindowShouldClose() == false) {
-    // Handle Input
-    if (IsKeyPressed(KEY_LEFT))
-      block.Move(0, -1);
-    if (IsKeyPressed(KEY_RIGHT))
-      block.Move(0, 1);
-    if (IsKeyPressed(KEY_UP))
-      block.Rotate();
+    game.HandleInput();
 
     BeginDrawing();
     ClearBackground(darkblue);
-    grid.draw();
-    block.Draw();
+    game.Draw();
     EndDrawing();
   }
 
