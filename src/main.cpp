@@ -18,6 +18,14 @@ int main() {
   SetTargetFPS(60);
 
   while (WindowShouldClose() == false) {
+    // Handle Input
+    if (IsKeyPressed(KEY_LEFT))
+      block.Move(0, -1);
+    if (IsKeyPressed(KEY_RIGHT))
+      block.Move(0, 1);
+    if (IsKeyPressed(KEY_UP))
+      block.Rotate();
+
     BeginDrawing();
     ClearBackground(darkblue);
     grid.draw();
